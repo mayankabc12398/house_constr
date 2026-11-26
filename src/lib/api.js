@@ -12,6 +12,20 @@ export function setScriptUrl(url) {
   localStorage.setItem('scriptUrl', (url || '').trim());
 }
 
+/**
+ * One-tap connect: opening  https://site/#connect=<encoded /exec URL>  saves the URL on this device.
+ * The part after # is never sent to the server, and is wiped from the address bar right away.
+ */
+export function consumeConnectLink() {
+  const m = window.location.hash.match(/^#connect=(.+)$/);
+  if (!m) return false;
+  const url = decodeURIComponent(m[1]).trim();
+  history.replaceState(null, '', window.location.pathname + window.location.search);
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) return false;
+  setScriptUrl(url);
+  return true;
+}
+
 function normalize(list) {
   return list
     .map((e) => ({

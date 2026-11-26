@@ -53,7 +53,11 @@ export function AppProvider({ children }) {
     }
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    if (api.consumeConnectLink()) notify(STRINGS[lang].connected + ' ✓');
+    load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [load]);
 
   const mutate = useCallback(
     async (fn, okMsg) => {
