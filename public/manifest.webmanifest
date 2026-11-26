@@ -1,0 +1,9 @@
+{
+  "name": "House Construction Budget Tracker",
+  "short_name": "Ghar Budget",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fdf6f0",
+  "theme_color": "#fdf6f0",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
